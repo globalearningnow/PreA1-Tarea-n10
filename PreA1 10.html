@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-A1 · Prepara la Unidad 10 · Quiero, necesito, me gusta</title>
+<style>
+  :root{
+    --green-dark:#1B6B49; --green:#1B8A5A; --green-mid:#2A9466; --green-bright:#2BA36F; --green-pale:#BDE8CE;
+    --mint:#DCF6E7; --bg:#F0FBF4; --text:#1F2A25; --muted:#5E6F66;
+    --ok:#2BA36F; --bad:#C4622D; --white:#FFFFFF; --card-border:#C8F0D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header{background:var(--green-dark);color:var(--white);padding:28px 16px 24px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--green-bright);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  h1{font-family:Cambria,Georgia,serif;font-size:34px;margin:12px 0 6px}
+  .sub{margin:0;opacity:.92}
+  .progress{max-width:860px;margin:18px auto 0;padding:0 16px}
+  .bar{height:10px;background:var(--green-pale);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--green-bright);transition:width .4s}
+  .ptext{font-size:14px;color:var(--muted);text-align:right;margin-top:4px}
+  .warn{display:none;gap:10px;align-items:center;border:1px solid var(--bad);color:#7a3418;background:#FBEDE5;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+  .ico{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .task{background:var(--white);border:1px solid var(--card-border);border-radius:16px;padding:22px 20px;margin-top:22px;box-shadow:0 2px 6px rgba(27,107,73,.07)}
+  .task h2{font-family:Cambria,Georgia,serif;color:var(--green-dark);font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:17px;font-family:Calibri,Arial,sans-serif;font-weight:700;flex-shrink:0}
+  .tag{display:inline-block;background:var(--mint);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:14px;margin-bottom:10px}
+  .inst{margin:4px 0 2px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .inst .ico{color:var(--green)}
+  .en{margin:0 0 14px;font-size:14px;color:var(--muted);font-style:italic}
+  .play{border:none;background:var(--green);color:#fff;border-radius:24px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .play .ico{width:18px;height:18px}
+  .play:hover{background:var(--green-dark)}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .check{border:none;background:var(--green-dark);color:#fff;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .check:hover{background:var(--green)}
+  .score{font-weight:700;color:var(--green-dark)}
+
+  .mark{font-weight:700;font-size:20px;min-width:20px}
+
+  /* Tarea 1: dominó */
+  .chain{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--green-pale);border-radius:14px;background:var(--bg);min-height:80px;margin-bottom:12px;align-items:center}
+  .tile{display:inline-flex;align-items:stretch;border:2px solid var(--green-dark);border-radius:10px;background:#fff;overflow:hidden;height:58px}
+  .tile .half{display:flex;align-items:center;justify-content:center;min-width:78px;padding:0 8px;font-family:Cambria,Georgia,serif;font-weight:700;font-size:16px;color:var(--green-dark)}
+  .tile .half + .half{border-left:2px solid var(--green-dark)}
+  .tile .half .ico{width:34px;height:34px;stroke-width:1.6}
+  .tile .half.end{font-family:Calibri,Arial,sans-serif;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .chain .tile{border-color:var(--ok)}
+  .chain .tile.first{border-color:var(--green-dark);background:var(--mint)}
+  .dpool{display:flex;flex-wrap:wrap;gap:10px}
+  .dpool .tile{cursor:pointer;border-color:var(--green-mid);padding:0}
+  .dpool .tile:hover{box-shadow:0 2px 8px rgba(27,107,73,.18)}
+  .tile.shake{animation:shake .4s;border-color:var(--bad)!important}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* Tarea 2: descubre la foto */
+  .reveal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .rq{border:1px solid var(--card-border);border-radius:14px;padding:14px;background:var(--bg)}
+  .rcount{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .rsit{display:flex;align-items:center;gap:10px;font-family:Cambria,Georgia,serif;font-size:22px;font-weight:700;color:var(--green-dark);margin:6px 0 4px}
+  .rsit .ico{width:34px;height:34px}
+  .rprompt{font-size:16px;margin-bottom:10px}
+  .ropts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ro{border:2px solid var(--green-pale);background:#fff;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:15px;color:var(--text)}
+  .ro .ico{width:40px;height:40px;color:var(--green-dark);stroke-width:1.5}
+  .ro.ok{border-color:var(--ok);background:#E3F6EB} .ro.bad{border-color:var(--bad);background:#FBEDE5}
+  .rfeed{min-height:22px;margin-top:8px;font-weight:700}
+  .rfeed.ok{color:var(--ok)} .rfeed.bad{color:var(--bad)}
+  .photo{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--card-border);aspect-ratio:4/3}
+  .photo svg.scene{position:absolute;inset:0;width:100%;height:100%}
+  .covers{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+  .cover{background:var(--green-dark);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green-pale);font-family:Cambria,Georgia,serif;font-size:26px;font-weight:700;transition:opacity .6s}
+  .cover.off{opacity:0}
+  .photocap{text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
+
+  /* Tarea 3: me gusta / no me gusta */
+  .lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+  .avatar .ico{width:24px;height:24px}
+  .lq{font-weight:700;color:var(--green-dark)}
+  .likes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .lk{border:1px solid var(--card-border);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .lk > .ico{width:36px;height:36px;color:var(--green-dark);stroke-width:1.5}
+  .lk .lw{font-family:Cambria,Georgia,serif;font-weight:700;color:var(--text)}
+  .thumbs{display:flex;gap:6px}
+  .th{width:40px;height:34px;border:2px solid var(--green-pale);background:#fff;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+  .th .ico{width:20px;height:20px}
+  .th.sel.up{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  .th.sel.down{background:var(--bad);border-color:var(--bad);color:#fff}
+  .lk.ok{border-color:var(--ok);background:#F3FBF6} .lk.bad{border-color:var(--bad);background:#FDF5F0}
+
+  /* Tarea 4: perfiles */
+  .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  .prof{border:1px solid var(--card-border);border-radius:14px;padding:12px;background:#fff}
+  .profh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .profh .avatar{width:34px;height:34px}
+  .profh b{color:var(--green-dark);font-size:17px}
+  .prof p{margin:0;font-size:15.5px;line-height:1.5}
+  .qs{display:flex;flex-direction:column;gap:8px}
+  .qrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--card-border);border-radius:12px;padding:8px 12px}
+  .qrow .qq{flex:1;min-width:200px;font-weight:600}
+  .pick{display:flex;gap:6px}
+  .pk{border:2px solid var(--green-pale);background:#fff;border-radius:20px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:var(--green-dark);font-size:15px}
+  .pk .avatar{width:26px;height:26px}
+  .pk .avatar .ico{width:16px;height:16px}
+  .pk.sel{border-color:var(--green-dark);background:var(--mint)}
+  .qrow.ok{border-color:var(--ok);background:#F3FBF6} .qrow.bad{border-color:var(--bad);background:#FDF5F0}
+  .qrow.ok .mark{color:var(--ok)} .qrow.bad .mark{color:var(--bad)}
+  .final{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px;margin-top:26px;text-align:center}
+  .final .big{font-family:Cambria,Georgia,serif;font-size:30px;margin:6px 0}
+  .final button{background:#fff;color:var(--green-dark);border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:26px;font-family:Cambria,Georgia,serif;font-size:18px}
+  @media (max-width:700px){h1{font-size:26px}.reveal{grid-template-columns:1fr}.likes{grid-template-columns:repeat(2,minmax(0,1fr))}.profiles{grid-template-columns:1fr}.tile .half{min-width:64px;font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-domino" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M12 7v10"/><circle cx="7.5" cy="12" r=".8"/><circle cx="15.5" cy="10.5" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4zM20 15h-3v5h2a1 1 0 0 0 1-1v-4z"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.3 6A2 2 0 0 1 17.7 20H7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><g transform="rotate(180 12 12)"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.3 6A2 2 0 0 1 17.7 20H7"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <!-- cosas que necesitas -->
+    <symbol id="n-toalla" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M8 19v-9M4 15h4"/></symbol>
+    <symbol id="n-manta" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M3 8.5h18M3 13h18M5 17v3M9 17v3M13 17v3M17 17v3"/></symbol>
+    <symbol id="n-maleta" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4h6v3M9 11v4M15 11v4M7 19v1.5M17 19v1.5"/></symbol>
+    <symbol id="n-billete" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 8v1.5M15 11.25v1.5M15 14.5v1.5M6.5 10.5h5M6.5 13.5h3.5"/></symbol>
+    <symbol id="n-cargador" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></symbol>
+    <symbol id="n-ordenador" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18l-2-4H5z"/></symbol>
+    <symbol id="n-mapa" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="n-paraguas" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0M12 2.5V3"/></symbol>
+    <symbol id="n-agua" viewBox="0 0 24 24"><path d="M6 4h12l-1.5 16h-9zM6.6 10h10.8"/></symbol>
+    <symbol id="n-taxi" viewBox="0 0 24 24"><path d="M4 17v-5l2-5h12l2 5v5zM4 17v2M20 17v2M4 12h16M10 4h4v3"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+    <!-- situaciones -->
+    <symbol id="s-sed" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+    <symbol id="s-frio" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></symbol>
+    <symbol id="s-lluvia" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/></symbol>
+    <symbol id="s-bateria" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2"/></symbol>
+    <symbol id="s-prisa" viewBox="0 0 24 24"><circle cx="13" cy="13" r="8"/><path d="M13 9v4l3 2M2 8h4M1 12h3M2 16h3"/></symbol>
+    <symbol id="s-museo" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><path d="M10.2 8.8a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.7-.8 1.2M12 13.6v.1"/></symbol>
+    <!-- aficiones -->
+    <symbol id="h-musica" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="h-cine" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 9l1.5-5 16 0L19 9M8.5 4L7 9M14.5 4L13 9"/></symbol>
+    <symbol id="h-futbol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.2 2.3-1.2 3.7h-4L8.8 10.3zM12 8V3.5M15.2 10.3l4.2-1.5M14 14l2.6 3.8M10 14l-2.6 3.8M8.8 10.3L4.6 8.8"/></symbol>
+    <symbol id="h-cocinar" viewBox="0 0 24 24"><circle cx="10" cy="13" r="6.5"/><path d="M16.5 13H22M7 10.5c1-1 2.5-1 3.5 0"/></symbol>
+    <symbol id="h-leer" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M9 7.5h6"/></symbol>
+    <symbol id="h-animales" viewBox="0 0 24 24"><circle cx="6" cy="10" r="1.8"/><circle cx="9.8" cy="6.3" r="1.8"/><circle cx="14.2" cy="6.3" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2a2.5 2.5 0 0 0 3.2 2.4c1.5-.5 3.1-.5 4.6 0a2.5 2.5 0 0 0 3.2-2.4c0-2-2.5-5.2-5.5-5.2z"/></symbol>
+    <symbol id="h-series" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M10.5 9l4 2-4 2z"/></symbol>
+    <symbol id="h-viajes" viewBox="0 0 24 24"><path d="M21 4L3 11l6.5 2.5L12 20l3-4.5 4 2.5z"/><path d="M9.5 13.5L21 4"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="eyebrow">Pre-A1 · Español · Prepara la Unidad 10</span>
+  <h1>Quiero, necesito, me gusta</h1>
+  <p class="sub">Las cosas que necesitas y las cosas que te gustan.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><div class="ptext" id="ptext">0 / 27</div></div>
+
+<div class="wrap">
+  <div class="warn" id="warn"><svg class="ico"><use href="#i-info"/></svg><span>Tu navegador no tiene voz en español. Abre esta página en Microsoft Edge o Google Chrome para escuchar el audio.</span></div>
+
+  <!-- TAREA 1 -->
+  <section class="task">
+    <h2><span class="num">1</span>Dominó de viaje</h2>
+    <span class="tag">Vocabulario: cosas que necesitas</span>
+    <p class="inst"><svg class="ico"><use href="#i-domino"/></svg>Mira la imagen del final y busca la ficha con su palabra.</p>
+    <p class="en">Look at the picture at the end of the line. Tap the tile that starts with its word. Continue until <b>FIN</b> (end). You get a point for each tile you find the first time.</p>
+    <div class="chain" id="chain"></div>
+    <div class="dpool" id="dpool"></div>
+    <div class="actions"><span class="score" id="s1"></span></div>
+  </section>
+
+  <!-- TAREA 2 -->
+  <section class="task">
+    <h2><span class="num">2</span>Descubre la foto</h2>
+    <span class="tag">Vocabulario: ¿qué necesitas?</span>
+    <p class="inst"><svg class="ico"><use href="#i-image"/></svg>Lee la situación y elige lo que necesitas.</p>
+    <p class="en">Read the situation and choose what you need (necesito = I need). Each right answer opens a piece of the photo.</p>
+    <div class="reveal">
+      <div class="rq">
+        <div class="rcount" id="rcount"></div>
+        <div class="rsit" id="rsit"></div>
+        <div class="rprompt">Necesito…</div>
+        <div class="ropts" id="ropts"></div>
+        <div class="rfeed" id="rfeed"></div>
+      </div>
+      <div>
+        <div class="photo">
+          <svg class="scene" viewBox="0 0 400 300" aria-hidden="true">
+            <rect width="400" height="300" fill="#BFE6F2"/>
+            <circle cx="320" cy="70" r="34" fill="#F4C54D"/>
+            <path d="M0 175 Q50 165 100 175 T200 175 T300 175 T400 175 V300 H0z" fill="#3A8FB7"/>
+            <path d="M0 195 Q50 185 100 195 T200 195 T300 195 T400 195" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+            <path d="M0 230 Q100 205 220 225 T400 220 V300 H0z" fill="#F1DDAE"/>
+            <rect x="40" y="95" width="110" height="85" rx="4" fill="#fff" stroke="#1B6B49" stroke-width="3"/>
+            <path d="M32 98 L95 62 L158 98z" fill="#C98A12"/>
+            <rect x="55" y="112" width="18" height="18" fill="#BFE6F2"/><rect x="86" y="112" width="18" height="18" fill="#BFE6F2"/><rect x="117" y="112" width="18" height="18" fill="#BFE6F2"/>
+            <rect x="83" y="146" width="24" height="34" fill="#1B6B49"/>
+            <text x="95" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff">HOTEL</text>
+            <path d="M300 255 Q296 200 285 160" stroke="#8A5A2B" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M285 160 Q255 145 240 165 M285 160 Q270 130 245 132 M285 160 Q300 128 325 135 M285 160 Q318 150 330 170" stroke="#1B8A5A" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M170 250 a22 22 0 0 1 44 0z" fill="#C4622D"/><path d="M192 250 v22" stroke="#5E6F66" stroke-width="3"/>
+            <rect x="215" y="258" width="44" height="12" rx="3" fill="#2BA36F"/>
+          </svg>
+          <div class="covers" id="covers"></div>
+        </div>
+        <div class="photocap" id="photocap">¿Qué hay en la foto?</div>
+      </div>
+    </div>
+    <div class="actions"><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- TAREA 3 -->
+  <section class="task">
+    <h2><span class="num">3</span>Los gustos de Marta</h2>
+    <span class="tag">Escuchar: cosas que te gustan</span>
+    <p class="inst"><svg class="ico"><use href="#i-headphones"/></svg>Escucha a Marta y marca: <svg class="ico" style="width:18px;height:18px"><use href="#i-up"/></svg> sí o <svg class="ico" style="width:18px;height:18px"><use href="#i-down"/></svg> no.</p>
+    <p class="en">Listen to Marta. Does she like it (thumbs up) or not (thumbs down)? <b>me gusta</b> = I like · <b>no me gusta</b> = I don't like.</p>
+    <div class="lhead">
+      <span class="avatar" style="background:#C98A12"><svg class="ico"><use href="#i-person"/></svg></span>
+      <span class="lq">Marta habla de sus gustos.</span>
+      <span id="t3play"></span>
+    </div>
+    <div class="likes" id="likes"></div>
+    <div class="actions"><button class="check" data-task="3">Comprobar</button><span class="score" id="s3"></span></div>
+  </section>
+
+  <!-- TAREA 4 -->
+  <section class="task">
+    <h2><span class="num">4</span>¿Quién es?</h2>
+    <span class="tag">Leer: quiero y necesito</span>
+    <p class="inst"><svg class="ico"><use href="#i-read"/></svg>Lee los tres perfiles y responde: ¿quién?</p>
+    <p class="en">Read the three profiles of an app for travellers. Then answer each question: who? (<b>quiere</b> = wants · <b>necesita</b> = needs)</p>
+    <div class="profiles" id="profiles"></div>
+    <div class="qs" id="qs"></div>
+    <div class="actions"><button class="check" data-task="4">Comprobar</button><span class="score" id="s4"></span></div>
+  </section>
+
+  <div class="final">
+    <div>Tu puntuación total</div>
+    <div class="big" id="total">0 / 27</div>
+    <div id="msg">Haz las cuatro tareas y pulsa «Comprobar».</div>
+    <button id="reset">Empezar otra vez</button>
+  </div>
+
+  <footer>¡Nos vemos en clase! — Fernanda.</footer>
+</div>
+
+<script>
+(function(){
+  const icon = (id) => '<svg class="ico"><use href="#'+id+'"/></svg>';
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const ART = {toalla:'una toalla', manta:'una manta', maleta:'una maleta', billete:'un billete', cargador:'un cargador', ordenador:'un ordenador', mapa:'un mapa', paraguas:'un paraguas', agua:'agua', taxi:'un taxi'};
+
+  /* ---------- VOZ (automática: mujer / hombre) ---------- */
+  const synth = window.speechSynthesis;
+  let vF = null, vM = null, fakeMale = false;
+  const FEMALE = /\b(elvira|luc[ií]a|helena|laura|m[oó]nica|paulina|marisol|abril|esperanza|ximena|triana|irene|estrella|dalia|elena|sof[ií]a|camila|catalina|salom[eé]|valentina|beatriz|candela|carlota|nuria|larissa|lola|marta|mar[ií]a|renata|yolanda|karina|andrea|tania|nora|carla|google español|female|mujer)\b/i;
+  const MALE = /\b([aá]lvaro|jorge|pablo|diego|ra[uú]l|enrique|arnau|dar[ií]o|tom[aá]s|juan|carlos|gonzalo|manuel|alonso|andr[eé]s|gerardo|lorenzo|cristian|federico|emilio|sa[uú]l|el[ií]as|alex|mateo|pedro|rodrigo|roberto|javier|luis|marcelo|mario|sergio|v[ií]ctor|yago|rafael|jos[eé]|nil|teo|luciano|alberto|francisco|miguel|antonio|male|hombre)\b/i;
+  function quality(v){
+    let q = 0;
+    if(/natural|neural|online/i.test(v.name)) q += 100;
+    if(/premium|enhanced|mejorada/i.test(v.name)) q += 80;
+    if(/google/i.test(v.name)) q += 60;
+    if(/^es[-_]ES/i.test(v.lang)) q += 30;
+    if(!v.localService) q += 5;
+    return q;
+  }
+  function loadVoices(){
+    if(!synth) return;
+    const all = synth.getVoices();
+    const es = all.filter(v => /^es/i.test(v.lang)).sort((a,b)=>quality(b)-quality(a));
+    const mal = es.filter(v => MALE.test(v.name) && !/female/i.test(v.name));
+    let fem = es.filter(v => FEMALE.test(v.name) && !mal.includes(v));
+    if(!fem.length) fem = es.filter(v => !mal.includes(v));
+    vF = fem[0] || es[0] || null;
+    vM = mal[0] || vF;
+    fakeMale = !mal.length;
+    document.getElementById('warn').style.display = (all.length && !es.length) ? 'flex' : 'none';
+  }
+  if(!synth){ document.getElementById('warn').style.display='flex'; }
+  else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  let curBtn = null, token = 0, st = null;
+  function setBtn(b, state){
+    if(!b) return;
+    b.dataset.state = state;
+    b.innerHTML = (state==='playing' ? icon('i-pause')+'Pausa' : state==='paused' ? icon('i-play')+'Seguir' : icon('i-speaker')+b.dataset.label);
+  }
+  function finish(my){ if(my !== token) return; setBtn(curBtn,'idle'); curBtn = null; st = null; }
+  function next(my){
+    if(!st || my !== token) return;
+    if(st.idx >= st.lines.length){ finish(my); return; }
+    const l = st.lines[st.idx];
+    const u = new SpeechSynthesisUtterance(l.t);
+    u.rate = l.r || 0.92; u.pitch = 1;
+    const v = l.v === 'M' ? vM : vF;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    if(l.v === 'M' && fakeMale) u.pitch = 0.8;
+    u.onend = () => {
+      if(!st || my !== token) return;
+      st.idx++;
+      if(st.paused) return;
+      st.timer = setTimeout(()=>next(my), st.lines.length > 1 ? 350 : 0);
+    };
+    synth.speak(u);
+  }
+  function say(lines, btn){
+    if(!synth) return;
+    if(btn && btn === curBtn && st){
+      if(btn.dataset.state === 'playing'){ st.paused = true; clearTimeout(st.timer); if(synth.speaking) synth.pause(); setBtn(btn,'paused'); return; }
+      if(btn.dataset.state === 'paused'){ st.paused = false; setBtn(btn,'playing'); if(synth.paused) synth.resume(); else next(token); return; }
+    }
+    synth.cancel(); if(st) clearTimeout(st.timer);
+    setBtn(curBtn,'idle');
+    const my = ++token; curBtn = btn || null; setBtn(curBtn,'playing');
+    st = {lines, idx:0, paused:false, timer:null};
+    next(my);
+  }
+  const playBtn = (label) => { const b = el('button','play'); b.dataset.label = label; setBtn(b,'idle'); return b; };
+
+
+  /* ---------- PUNTUACIÓN ---------- */
+  const scores = {1:0,2:0,3:0,4:0};
+  const TOTAL = 27;
+  function updateTotal(){
+    const s = scores[1]+scores[2]+scores[3]+scores[4];
+    document.getElementById('total').textContent = s+' / '+TOTAL;
+    document.getElementById('ptext').textContent = s+' / '+TOTAL;
+    document.getElementById('bar').style.width = (s/TOTAL*100)+'%';
+    document.getElementById('msg').textContent =
+      s===TOTAL ? '¡Perfecto! Ya estás preparado/a para la Unidad 10.' :
+      s>=20 ? '¡Muy bien! Repasa los errores y vuelve a comprobar.' :
+      s>0 ? '¡Buen comienzo! Repite las tareas y vuelve a comprobar.' : 'Haz las cuatro tareas y pulsa «Comprobar».';
+  }
+
+  /* ---------- TAREA 1: dominó ---------- */
+  const SEQ = ['toalla','manta','maleta','billete','cargador','ordenador','mapa','paraguas'];
+  const chain = document.getElementById('chain'), dpool = document.getElementById('dpool');
+  function tileHTML(left, right){
+    const l = left==='INICIO' ? '<span class="half end">INICIO</span>' : '<span class="half">'+ART[left]+'</span>';
+    const r = right==='FIN' ? '<span class="half end">FIN</span>' : '<span class="half">'+icon('n-'+right)+'</span>';
+    return l + r;
+  }
+  const first = el('div','tile first'); first.innerHTML = tileHTML('INICIO', SEQ[0]); chain.appendChild(first);
+  let need = 0, domPts = 0, missed = false;
+  shuffle(SEQ.map((w,i)=>[w, SEQ[i+1] || 'FIN'])).forEach(([w,nx])=>{
+    const t = el('button','tile'); t.innerHTML = tileHTML(w,nx); t.dataset.w = w;
+    t.addEventListener('click',()=>{
+      if(w === SEQ[need]){
+        if(!missed) domPts++;
+        missed = false; need++;
+        t.remove(); const c = el('div','tile'); c.innerHTML = tileHTML(w,nx); chain.appendChild(c);
+        scores[1] = domPts; document.getElementById('s1').textContent = domPts+' / '+SEQ.length+(need===SEQ.length?' · ¡Terminado!':''); updateTotal();
+      } else { missed = true; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
+    });
+    dpool.appendChild(t);
+  });
+
+  /* ---------- TAREA 2: descubre la foto ---------- */
+  const T2 = [
+    {s:'s-sed', t:'Tengo sed.', a:'agua', o:['manta','mapa']},
+    {s:'s-frio', t:'Tengo frío.', a:'manta', o:['paraguas','cargador']},
+    {s:'s-lluvia', t:'Llueve.', a:'paraguas', o:['toalla','billete']},
+    {s:'s-bateria', t:'Mi móvil no funciona.', a:'cargador', o:['ordenador','maleta']},
+    {s:'s-prisa', t:'Tengo prisa.', a:'taxi', o:['mapa','toalla']},
+    {s:'s-museo', t:'¿Dónde está el museo?', a:'mapa', o:['taxi','manta']}
+  ];
+  const covers = document.getElementById('covers');
+  const coverEls = []; for(let i=0;i<6;i++){ const c = el('div','cover','?'); coverEls.push(c); covers.appendChild(c); }
+  const openOrder = shuffle([0,1,2,3,4,5]);
+  let q = 0, revPts = 0, tried = false;
+  const rcount = document.getElementById('rcount'), rsit = document.getElementById('rsit'), ropts = document.getElementById('ropts'), rfeed = document.getElementById('rfeed');
+  function showQ(){
+    const it = T2[q]; tried = false;
+    rcount.textContent = 'Situación '+(q+1)+' de '+T2.length;
+    rsit.innerHTML = icon(it.s) + '<span>'+it.t+'</span>';
+    rfeed.textContent=''; rfeed.className='rfeed'; ropts.innerHTML='';
+    shuffle([it.a].concat(it.o)).forEach(k=>{
+      const b = el('button','ro'); b.innerHTML = icon('n-'+k)+'<span>'+ART[k]+'</span>';
+      b.addEventListener('click',()=>{
+        if(b.disabled) return;
+        if(k === it.a){
+          b.classList.add('ok'); ropts.querySelectorAll('.ro').forEach(x=>x.disabled=true);
+          if(!tried) revPts++;
+          coverEls[openOrder[q]].classList.add('off');
+          rfeed.textContent = '¡Correcto! Necesito '+ART[k]+'.'; rfeed.className='rfeed ok';
+          scores[2] = revPts; document.getElementById('s2').textContent = revPts+' / '+T2.length; updateTotal();
+          q++;
+          if(q < T2.length) setTimeout(showQ, 1100);
+          else setTimeout(()=>{ rcount.textContent='¡Terminado!'; document.querySelector('.rprompt').style.display='none'; rsit.innerHTML='<span>¡Un hotel en la playa!</span>'; ropts.innerHTML=''; rfeed.textContent=''; document.getElementById('photocap').textContent='¡Un hotel en la playa!'; }, 1100);
+        } else { tried = true; b.classList.add('bad'); b.disabled = true; rfeed.textContent = 'No. Prueba otra vez.'; rfeed.className='rfeed bad'; }
+      });
+      ropts.appendChild(b);
+    });
+  }
+  showQ();
+
+  /* ---------- TAREA 3: ¿le gusta? ---------- */
+  const LIKES = [['musica','la música',1],['cine','el cine',1],['futbol','el fútbol',0],['cocinar','cocinar',1],['leer','leer',0],['animales','los animales',1],['series','las series',0],['viajes','los viajes',1]];
+  const AUD3 = [
+    {t:'¡Hola! Soy Marta.', v:'F', r:0.85},
+    {t:'Me gusta la música.', v:'F', r:0.85},
+    {t:'Me gusta mucho el cine.', v:'F', r:0.85},
+    {t:'No me gusta el fútbol.', v:'F', r:0.85},
+    {t:'Me gusta cocinar... pero no me gusta leer.', v:'F', r:0.85},
+    {t:'Me gustan los animales.', v:'F', r:0.85},
+    {t:'No me gustan las series.', v:'F', r:0.85},
+    {t:'¡Y me gustan mucho los viajes!', v:'F', r:0.85}
+  ];
+  const p3 = playBtn('Escucha'); p3.addEventListener('click',()=>say(AUD3, p3)); document.getElementById('t3play').appendChild(p3);
+  const likes = document.getElementById('likes');
+  LIKES.forEach(([k,w,a])=>{
+    const c = el('div','lk'); c.dataset.ans = a ? 'up' : 'down';
+    c.innerHTML = icon('h-'+k); c.appendChild(el('span','lw',w));
+    const th = el('div','thumbs');
+    [['up','i-up','sí'],['down','i-down','no']].forEach(([v,ic,lbl])=>{
+      const b = el('button','th '+v); b.dataset.v = v; b.innerHTML = icon(ic); b.setAttribute('aria-label',lbl);
+      b.addEventListener('click',()=>{ th.querySelectorAll('.th').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); c.classList.remove('ok','bad'); });
+      th.appendChild(b);
+    });
+    c.appendChild(th); likes.appendChild(c);
+  });
+
+  /* ---------- TAREA 4: perfiles ---------- */
+  const PEOPLE = [
+    {n:'Kai', c:'#1B8A5A', t:'Hola, soy Kai y soy de Japón. Quiero un taxi. Necesito un mapa de la ciudad. Me gusta el fútbol.'},
+    {n:'Sara', c:'#C98A12', t:'Soy Sara, de Brasil. Quiero un café con leche. Necesito un cargador. Me gustan las series.'},
+    {n:'Leo', c:'#5E6F66', t:'Hola, soy Leo. Soy de Francia. Quiero comer pizza. Necesito una toalla. Me gustan los animales.'}
+  ];
+  const QS = [['¿Quién necesita un mapa?','Kai'],['¿Quién quiere un café?','Sara'],['¿Quién necesita una toalla?','Leo'],['¿Quién quiere un taxi?','Kai'],['¿Quién necesita un cargador?','Sara']];
+  const profiles = document.getElementById('profiles'), qs = document.getElementById('qs');
+  PEOPLE.forEach(p=>{
+    const d = el('div','prof');
+    d.innerHTML = '<div class="profh"><span class="avatar" style="background:'+p.c+'">'+icon('i-person')+'</span><b>'+p.n+'</b></div>';
+    d.appendChild(el('p',null,p.t)); profiles.appendChild(d);
+  });
+  QS.forEach(([q,a])=>{
+    const r = el('div','qrow'); r.dataset.ans = a;
+    r.appendChild(el('span','qq',q));
+    const pk = el('div','pick');
+    PEOPLE.forEach(p=>{
+      const b = el('button','pk'); b.dataset.v = p.n; b.innerHTML = '<span class="avatar" style="background:'+p.c+'">'+icon('i-person')+'</span>'+p.n;
+      b.addEventListener('click',()=>{ pk.querySelectorAll('.pk').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); r.classList.remove('ok','bad'); r.querySelector('.mark').textContent=''; });
+      pk.appendChild(b);
+    });
+    r.appendChild(pk); r.appendChild(el('span','mark')); qs.appendChild(r);
+  });
+
+  /* ---------- COMPROBAR ---------- */
+  document.querySelectorAll('.check[data-task]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t = btn.dataset.task; let n=0, max=0;
+      if(t==='3'){
+        max = LIKES.length;
+        likes.querySelectorAll('.lk').forEach(c=>{ const s = c.querySelector('.th.sel'); const ok = s && s.dataset.v === c.dataset.ans; c.classList.remove('ok','bad'); c.classList.add(ok?'ok':'bad'); if(ok) n++; });
+      }
+      if(t==='4'){
+        max = QS.length;
+        qs.querySelectorAll('.qrow').forEach(r=>{ const s = r.querySelector('.pk.sel'); const ok = s && s.dataset.v === r.dataset.ans; r.classList.remove('ok','bad'); r.classList.add(ok?'ok':'bad'); r.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      scores[t]=n;
+      document.getElementById('s'+t).textContent = n+' / '+max;
+      updateTotal();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
